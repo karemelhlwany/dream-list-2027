@@ -73,7 +73,7 @@ await p.clock.setFixedTime(new Date('2027-03-11T09:00:00+02:00'));await p.reload
 await p.clock.setFixedTime(new Date('2027-08-13T09:00:00+03:00'));await p.reload();ok('السلسلة تتصفر بعد غياب',(await p.locator('.streak .big').innerText())==='0');
 let od=(await db(p)).dreams.at(-1);await p.click('#o-'+od.id);await p.click('#push');ok('زق ميعاد فات',(await db(p)).dreams.at(-1).due==='2027-09-13',(await db(p)).dreams.at(-1).due);ok('خطة أسبوعية لميعاد قريب',(await p.locator('#dbody').innerText()).includes('خطة أسبوعية'));await p.click('#dx');
 // settings
-await p.click('#gear');await p.click('#m-dark');ok('ليلي',(await p.evaluate(()=>getComputedStyle(document.body).backgroundColor))==='rgb(28, 16, 32)');if(shots)await p.screenshot({path:shots+'/settings-dark.png'});
+ok('زر الإعدادات مكتوب عليه اسمه',(await p.locator('#gear').innerText()).trim()==='الإعدادات');await p.click('#gear');await p.click('#m-dark');ok('ليلي',(await p.evaluate(()=>getComputedStyle(document.body).backgroundColor))==='rgb(28, 16, 32)');if(shots)await p.screenshot({path:shots+'/settings-dark.png'});
 let [dl]=await Promise.all([p.waitForEvent('download'),p.click('#s-exp')]);const exp=fs.readFileSync(await dl.path(),'utf8');ok('تنزيل نسخة',JSON.parse(exp).dreams.length===2);
 [dl]=await Promise.all([p.waitForEvent('download'),p.click('#s-ics')]);const ic=fs.readFileSync(await dl.path(),'utf8');ok('ملف تقويم',ic.includes('RRULE:FREQ=DAILY;UNTIL=20271231')&&ic.includes('DTSTART:20270813T190000'));
 await p.fill('#s-paste','{bad');await p.click('#s-imp');ok('نسخة خربانة مرفوضة',(await db(p)).dreams.length===2);
